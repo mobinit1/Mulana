@@ -1,0 +1,125 @@
+<html lang="fa" dir="rtl">
+    <head>
+        <title>ثبت نام و ورود</title>
+        <style>
+            @font-face {
+    font-family: vazir;
+    src: url("font/Vazirmatn.ttf");
+}
+      
+body {
+    background-color: #17130F;
+    text-align: center;
+    font-family: vazir;
+}
+
+h1 {
+    color: #E5D2A5;
+    font-size: 30px;
+    border-radius: 10px;
+    border-color: #B58A43;
+    border-style: solid;
+    text-align: center;
+    width: 300px;
+    margin: 60px auto;
+    background-image: linear-gradient(to left, #493426, #241D18);
+    
+}
+.label{
+     color: 	#F5E9CE;
+     font-size: 30px;
+     width: 10px;
+     border-style: solid;
+     border-color: 	#8f6c33;
+     border-radius: 10px;
+     margin: 5px auto;
+     background-color: 	#B58A43;
+     width: 300px;
+     height: 35px;
+     
+     
+}
+.f{
+    border-radius: 10px;
+    border-style: solid;
+    border-color: 	#B58A43;
+    background-color:	#F0E4CC;
+    width: 300px;
+    height: 30px;
+    margin: 5px;
+    
+}
+form{
+    border-style: solid;
+    border-radius: 20px;
+    border-color: 	#B58A43;
+    margin-left: 350px ;
+    margin-right: 350px;
+    background-color: 	#38291D;
+    border-width: 2px;
+}
+.su{
+     border-radius: 10px;
+    border-style: solid;
+    border-color: 	#B58A43;
+    background-color:	#e0c899;
+    width: 300px;
+    height: 30px;
+    margin: 5px;
+    font-size: large;
+    
+}
+
+       
+        
+.back-link {
+    display: inline-block;
+    margin: 20px;
+    padding: 10px 24px;
+    color: #17130F;
+    background-color: #E5D2A5;
+    border: 2px solid #B58A43;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+}
+.back-link:hover {
+    background-color: #B58A43;
+}
+
+        </style>
+    </head>
+    <body>
+        <h1>فرم ثبت نام </h1>
+        <form>
+            <h2 class="label">نام کاربری</h2>
+            <input type="text" placeholder="نام کاربری خود وارد کنید..." required class="f">
+            <h2 class="label">تلفن همراه</h2>
+            <input type="number" placeholder="شماره تلفن خود را وارد کنید..." class="f">
+            <h2 class="label">تاریخ تولد</h2>
+            <input type="date" class="f" placeholder="" required>
+            <h2 class="label">جنسیت</h2>
+            <select class="f">
+                <option>زن</option>
+                <option>مرد</option>
+                <option>انحصاری</option>
+            </select>
+            <h2 class="label">شهر/استان</h2>
+             <select class="f">
+                <option>اصفهان</option>
+                <option>مشهد</option>
+                <option>تهران</option>
+                <option>هواز</option>
+                <option>قم</option>
+             </select>
+             <input type="text" placeholder="اسم شهر خود را وارد کنید" class="f">
+             <h2 class="label">رمز عبور</h2>
+              <input type="password" placeholder="رمز عبور خود را وارد کنید..." class="f" required>
+              <input type="submit" value="ورود" class="su">  
+
+        </form>
+        <a class="back-link" href="Mulana.html">بازگشت به صفحه اصلی</a>
+
+    </body>
+</html>
