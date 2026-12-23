@@ -1,125 +1,230 @@
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
-    <head>
-        <title>ثبت نام و ورود</title>
-        <style>
-            @font-face {
-    font-family: vazir;
-    src: url("font/Vazirmatn.ttf");
-}
-      
-body {
-    background-color: #17130F;
-    text-align: center;
-    font-family: vazir;
-}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت‌نام و ورود | مولانا</title>
+    <style>
+        @font-face {
+            font-family: vazir;
+            src: url("font/Vazirmatn.ttf");
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 30px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top, #493426, #17130F 65%);
+            color: #F5E9CE;
+            font-family: vazir, sans-serif;
+        }
+        h1 {
+            color: #E5D2A5;
+            font-size: 30px;
+            margin: 0 0 22px;
+            text-align: center;
+        }
+        .card {
+            width: 100%;
+            max-width: 440px;
+            padding: 28px;
+            border: 1px solid #B58A43;
+            border-radius: 22px;
+            background: rgba(56, 41, 29, .96);
+            box-shadow: 0 18px 45px rgba(0,0,0,.35);
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .tab {
+            flex: 1;
+            padding: 11px;
+            border: 1px solid #B58A43;
+            border-radius: 10px;
+            background: transparent;
+            color: #E5D2A5;
+            font: inherit;
+            cursor: pointer;
+        }
+        .tab.active {
+            color: #17130F;
+            background: #E5D2A5;
+        }
+        .field { margin-bottom: 16px; }
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #F5E9CE;
+            font-size: 16px;
+        }
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #B58A43;
+            border-radius: 10px;
+            outline: none;
+            background: #F0E4CC;
+            color: #241D18;
+            font: inherit;
+        }
+        input:focus { border-color: #E5D2A5; box-shadow: 0 0 0 3px rgba(229,210,165,.18); }
+        .submit {
+            width: 100%;
+            margin-top: 8px;
+            padding: 12px;
+            border: 0;
+            border-radius: 10px;
+            background: linear-gradient( to left, #E5D2A5, #B58A43);
+            color: #17130F;
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .submit:disabled { opacity: .6; cursor: wait; }
+        #message {
+            min-height: 26px;
+            margin: 14px 0 0;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 10px 22px;
+            border: 1px solid #B58A43;
+            border-radius: 10px;
+            background: #E5D2A5;
+            color: #17130F;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .hint { color: #D8C6A4; font-size: 12px; line-height: 1.8; margin-top: 10px; }
+        @media (max-width: 480px) {
+            .card { padding: 22px 18px; }
+            h1 { font-size: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <h1>به دنیای مولانا خوش آمدید</h1>
 
-h1 {
-    color: #E5D2A5;
-    font-size: 30px;
-    border-radius: 10px;
-    border-color: #B58A43;
-    border-style: solid;
-    text-align: center;
-    width: 300px;
-    margin: 60px auto;
-    background-image: linear-gradient(to left, #493426, #241D18);
-    
-}
-.label{
-     color: 	#F5E9CE;
-     font-size: 30px;
-     width: 10px;
-     border-style: solid;
-     border-color: 	#8f6c33;
-     border-radius: 10px;
-     margin: 5px auto;
-     background-color: 	#B58A43;
-     width: 300px;
-     height: 35px;
-     
-     
-}
-.f{
-    border-radius: 10px;
-    border-style: solid;
-    border-color: 	#B58A43;
-    background-color:	#F0E4CC;
-    width: 300px;
-    height: 30px;
-    margin: 5px;
-    
-}
-form{
-    border-style: solid;
-    border-radius: 20px;
-    border-color: 	#B58A43;
-    margin-left: 350px ;
-    margin-right: 350px;
-    background-color: 	#38291D;
-    border-width: 2px;
-}
-.su{
-     border-radius: 10px;
-    border-style: solid;
-    border-color: 	#B58A43;
-    background-color:	#e0c899;
-    width: 300px;
-    height: 30px;
-    margin: 5px;
-    font-size: large;
-    
-}
+    <main class="card">
+        <div class="tabs">
+            <button class="tab active" id="signupTab" type="button">ثبت‌نام</button>
+            <button class="tab" id="loginTab" type="button">ورود</button>
+        </div>
 
-       
-        
-.back-link {
-    display: inline-block;
-    margin: 20px;
-    padding: 10px 24px;
-    color: #17130F;
-    background-color: #E5D2A5;
-    border: 2px solid #B58A43;
-    border-radius: 10px;
-    text-decoration: none;
-    font-size: 20px;
-    font-weight: bold;
-}
-.back-link:hover {
-    background-color: #B58A43;
-}
+        <form id="authForm">
+            <div class="field" id="usernameField">
+                <label for="username">نام کاربری</label>
+                <input id="username" type="text" autocomplete="username" placeholder="نام کاربری دلخواه" minlength="3" maxlength="30" required>
+            </div>
 
-        </style>
-    </head>
-    <body>
-        <h1>فرم ثبت نام </h1>
-        <form>
-            <h2 class="label">نام کاربری</h2>
-            <input type="text" placeholder="نام کاربری خود وارد کنید..." required class="f">
-            <h2 class="label">تلفن همراه</h2>
-            <input type="number" placeholder="شماره تلفن خود را وارد کنید..." class="f">
-            <h2 class="label">تاریخ تولد</h2>
-            <input type="date" class="f" placeholder="" required>
-            <h2 class="label">جنسیت</h2>
-            <select class="f">
-                <option>زن</option>
-                <option>مرد</option>
-                <option>انحصاری</option>
-            </select>
-            <h2 class="label">شهر/استان</h2>
-             <select class="f">
-                <option>اصفهان</option>
-                <option>مشهد</option>
-                <option>تهران</option>
-                <option>هواز</option>
-                <option>قم</option>
-             </select>
-             <input type="text" placeholder="اسم شهر خود را وارد کنید" class="f">
-             <h2 class="label">رمز عبور</h2>
-              <input type="password" placeholder="رمز عبور خود را وارد کنید..." class="f" required>
-              <input type="submit" value="ورود" class="su">  
+            <div class="field">
+                <label for="email">ایمیل</label>
+                <input id="email" type="email" autocomplete="email" placeholder="example@email.com" required>
+            </div>
 
+            <div class="field">
+                <label for="password">رمز عبور</label>
+                <input id="password" type="password" autocomplete="new-password" placeholder="حداقل ۸ نویسه" minlength="8" required>
+            </div>
+
+            <button class="submit" id="submitButton" type="submit">ساخت حساب کاربری</button>
+            <p id="message" role="status" aria-live="polite"></p>
         </form>
-        <a class="back-link" href="Mulana.html">بازگشت به صفحه اصلی</a>
+        <p class="hint">برای امنیت، از رمز عبور منحصربه‌فرد استفاده کن و آن را با کسی به اشتراک نگذار.</p>
+    </main>
 
-    </body>
+    <a class="back-link" href="index.html">بازگشت به صفحه اصلی</a>
+
+    <script type="module">
+        import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+        // این دو مقدار را از بخش Project Settings > API در پروژه Supabase خودت بردار.
+        const SUPABASE_URL = "YOUR_SUPABASE_URL";
+        const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+        const form = document.getElementById("authForm");
+        const signupTab = document.getElementById("signupTab");
+        const loginTab = document.getElementById("loginTab");
+        const usernameField = document.getElementById("usernameField");
+        const usernameInput = document.getElementById("username");
+        const passwordInput = document.getElementById("password");
+        const submitButton = document.getElementById("submitButton");
+        const message = document.getElementById("message");
+
+        let mode = "signup";
+        let supabase = null;
+
+        if (SUPABASE_URL !== "YOUR_SUPABASE_URL" && SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY") {
+            supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        } else {
+            message.textContent = "برای فعال شدن ورود و ثبت‌نام، ابتدا تنظیمات Supabase را در این فایل وارد کن.";
+        }
+
+        function setMode(nextMode) {
+            mode = nextMode;
+            const isSignup = mode === "signup";
+            signupTab.classList.toggle("active", isSignup);
+            loginTab.classList.toggle("active", !isSignup);
+            usernameField.hidden = !isSignup;
+            usernameInput.required = isSignup;
+            passwordInput.autocomplete = isSignup ? "new-password" : "current-password";
+            submitButton.textContent = isSignup ? "ساخت حساب کاربری" : "ورود به حساب";
+            message.textContent = "";
+        }
+
+        signupTab.addEventListener("click", () => setMode("signup"));
+        loginTab.addEventListener("click", () => setMode("login"));
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            if (!supabase) {
+                message.textContent = "اتصال هنوز تنظیم نشده است. راهنمای فایل AUTH-SETUP را دنبال کن.";
+                return;
+            }
+
+            submitButton.disabled = true;
+            message.textContent = "لطفاً صبر کن...";
+
+            const email = document.getElementById("email").value.trim();
+            const password = passwordInput.value;
+
+            try {
+                if (mode === "signup") {
+                    const { data, error } = await supabase.auth.signUp({
+                        email,
+                        password,
+                        options: {
+                            data: { username: usernameInput.value.trim() }
+                        }
+                    });
+                    if (error) throw error;
+
+                    if (data.session) {
+                        message.textContent = "حساب ساخته شد و وارد شدی.";
+                    } else {
+                        message.textContent = "ثبت‌نام انجام شد. ایمیلت را برای تأیید حساب بررسی کن.";
+                    }
+                } else {
+                    const { error } = await supabase.auth.signInWithPassword({ email, password });
+                    if (error) throw error;
+                    message.textContent = "ورود موفقیت‌آمیز بود.";
+                }
+            } catch (error) {
+                message.textContent = "مشکلی پیش آمد: " + error.message;
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+    </script>
+</body>
 </html>
